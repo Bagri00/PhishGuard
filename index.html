@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0e14" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta
       name="description"
       content="Check a URL for common phishing indicators with a clear, explainable risk assessment."
@@ -41,7 +41,7 @@
           </a>
           <a class="nav-link" href="#ai-assistant" id="nav-ai">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 7.5 16.6l1.2 3.4-3.4-1.2A10 10 0 1 1 12 2Z"/></svg>
-            <span>AI Security Assistant</span><span class="nav-count ai-badge">AI</span>
+            <span>AI advisor</span>
           </a>
         </nav>
 
@@ -74,7 +74,7 @@
         <div class="content-wrap">
           <section class="page-heading" id="analyzer">
             <div>
-              <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY TOOLKIT <span class="eyebrow-index">01 / 03</span></div>
+              <div class="eyebrow">URL threat analysis</div>
               <h1>Know before<br class="mobile-break" /> you <span>click.</span></h1>
               <p class="heading-description">Analyze a link for phishing signals in seconds. Get a clear risk score and see exactly what raised the alarm.</p>
             </div>
@@ -133,7 +133,7 @@
           <section class="results-section" id="results" aria-live="polite" aria-label="URL analysis results" hidden>
             <div class="results-heading">
               <div>
-                <div class="eyebrow"><span class="eyebrow-line"></span> THREAT REPORT</div>
+                <div class="eyebrow">Threat report</div>
                 <h2>Assessment <span class="result-time" id="result-time"></span></h2>
               </div>
               <div class="results-actions">
@@ -172,7 +172,7 @@
                   <p class="advice-text" id="advice-text"></p>
                   <button type="button" class="ai-explain-btn" id="ai-explain-result-btn">
                     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 7.5 16.6l1.2 3.4-3.4-1.2A10 10 0 1 1 12 2Z"/></svg>
-                    <span>Ask AI Security Advisor to analyze this result</span>
+                    <span>Explain this result</span>
                   </button>
                 </div>
 
@@ -200,7 +200,7 @@
           <section class="history-section" id="history">
             <div class="section-heading">
               <div>
-                <div class="eyebrow"><span class="eyebrow-line"></span> LOCAL AUDIT LOG</div>
+                <div class="eyebrow">Local audit log</div>
                 <h2>Recent scans</h2>
               </div>
               <div class="history-actions">
@@ -223,7 +223,9 @@
               </div>
               <div id="history-list"></div>
               <div class="empty-history" id="empty-history">
-                <span class="empty-icon" aria-hidden="true">↳</span>
+                <span class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8" /></svg>
+                </span>
                 <span>No scans recorded yet</span>
                 <small>Checked URLs will be saved locally in this browser for quick review.</small>
               </div>
@@ -232,8 +234,8 @@
 
           <section class="how-section" id="how-it-works">
             <div class="how-heading">
-              <div class="eyebrow"><span class="eyebrow-line"></span> HEURISTIC ENGINE</div>
-              <h2>Transparent analysis, zero guesswork.</h2>
+              <div class="eyebrow">Method</div>
+              <h2>How the analysis works.</h2>
               <p>PhishGuard inspects syntactical URL indicators directly in your browser. It never connects to the target server or exposes your browsing history to third-party endpoints.</p>
             </div>
             <div class="method-steps">
@@ -258,15 +260,15 @@
           <section class="ai-assistant-section" id="ai-assistant">
             <div class="section-heading">
               <div>
-                <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENT COMPANION</div>
-                <h2>AI Security Advisor & Chat Assistant</h2>
+                <div class="eyebrow">Advisory</div>
+                <h2>AI security advisor</h2>
               </div>
             </div>
             <div class="ai-assistant-card">
               <div class="ai-chat-header">
-                <div class="ai-avatar" aria-hidden="true">🤖</div>
+                <div class="ai-avatar" aria-hidden="true">AI</div>
                 <div>
-                  <strong>PhishGuard AI Expert</strong>
+                  <strong>PhishGuard advisor</strong>
                   <p>Ask questions about any URL threat, request explanations, or get incident response advice.</p>
                 </div>
                 <div class="ai-status"><span class="status-dot"></span> Online</div>
@@ -281,9 +283,9 @@
               </div>
 
               <div class="ai-quick-prompts">
-                <button type="button" class="ai-prompt-btn" data-prompt="Explain my latest scan score">📊 Explain my latest scan</button>
-                <button type="button" class="ai-prompt-btn" data-prompt="What is a homograph attack?">🛡️ What is a homograph attack?</button>
-                <button type="button" class="ai-prompt-btn" data-prompt="What to do if I entered my password on a phishing site">🚨 Credential compromise checklist</button>
+                <button type="button" class="ai-prompt-btn" data-prompt="Explain my latest scan score">Explain my latest scan</button>
+                <button type="button" class="ai-prompt-btn" data-prompt="What is a homograph attack?">What is a homograph attack?</button>
+                <button type="button" class="ai-prompt-btn" data-prompt="What to do if I entered my password on a phishing site">Credential compromise checklist</button>
               </div>
 
               <form class="ai-chat-form" id="ai-chat-form">

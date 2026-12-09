@@ -1,0 +1,5 @@
+training/data/*.csv
+!training/data/urls.template.csv
+__pycache__/
+*.py[cod]
+.git-tool/

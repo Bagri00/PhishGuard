@@ -1,0 +1,250 @@
+{
+  "ablations_retrained_without_one_feature": {
+    "brand": {
+      "delta_from_full_model": {
+        "accuracy": -0.00012770032989251057,
+        "average_precision": -0.00017109823928995738,
+        "f1": -0.00023266967021817742,
+        "false_positive_rate": 0.0,
+        "precision": -8.699446574222947e-06,
+        "recall": -0.000299820107935278,
+        "roc_auc": -0.0001496701430444558
+      },
+      "metrics": {
+        "accuracy": 0.826263701181228,
+        "average_precision": 0.7704396637484908,
+        "f1": 0.7472677172667884,
+        "false_negative": 7944,
+        "false_positive": 219,
+        "false_positive_rate": 0.008119230341452564,
+        "precision": 0.9821762838772686,
+        "recall": 0.6030381770937437,
+        "roc_auc": 0.7995141687093184,
+        "samples": 46985,
+        "true_negative": 26754,
+        "true_positive": 12068
+      }
+    },
+    "encoding": {
+      "delta_from_full_model": {
+        "accuracy": -0.00027668404810043956,
+        "average_precision": -0.0003791945570776889,
+        "f1": -0.0005042268973682873,
+        "false_positive_rate": 0.0,
+        "precision": -1.8859545341198825e-05,
+        "recall": -0.0006496102338596765,
+        "roc_auc": -0.00032862238686903744
+      },
+      "metrics": {
+        "accuracy": 0.8261147174630201,
+        "average_precision": 0.7702315674307031,
+        "f1": 0.7469961600396383,
+        "false_negative": 7951,
+        "false_positive": 219,
+        "false_positive_rate": 0.008119230341452564,
+        "precision": 0.9821661237785017,
+        "recall": 0.6026883869678193,
+        "roc_auc": 0.7993352164654938,
+        "samples": 46985,
+        "true_negative": 26754,
+        "true_positive": 12061
+      }
+    },
+    "https": {
+      "delta_from_full_model": {
+        "accuracy": -0.18276045546450992,
+        "average_precision": -0.2518644211473188,
+        "f1": -0.4534621037765378,
+        "false_positive_rate": 0.0,
+        "precision": -0.04127834543933129,
+        "recall": -0.429092544473316,
+        "roc_auc": -0.21640652393496984
+      },
+      "metrics": {
+        "accuracy": 0.6436309460466106,
+        "average_precision": 0.518746340840462,
+        "f1": 0.2940382831604688,
+        "false_negative": 16525,
+        "false_positive": 219,
+        "false_positive_rate": 0.008119230341452564,
+        "precision": 0.9409066378845116,
+        "recall": 0.17424545272836298,
+        "roc_auc": 0.583257314917393,
+        "samples": 46985,
+        "true_negative": 26754,
+        "true_positive": 3487
+      }
+    },
+    "hyphens": {
+      "delta_from_full_model": {
+        "accuracy": -0.034989890390550116,
+        "average_precision": -0.05154272216621347,
+        "f1": -0.07161824797738492,
+        "false_positive_rate": -0.007822637452267082,
+        "precision": 0.017032773594119366,
+        "recall": -0.09269438336997804,
+        "roc_auc": -0.04441541689008033
+      },
+      "metrics": {
+        "accuracy": 0.7914015111205704,
+        "average_precision": 0.7190680398215673,
+        "f1": 0.6758821389596217,
+        "false_negative": 9793,
+        "false_positive": 8,
+        "false_positive_rate": 0.0002965928891854818,
+        "precision": 0.9992177569179622,
+        "recall": 0.510643613831701,
+        "roc_auc": 0.7552484219622825,
+        "samples": 46985,
+        "true_negative": 26965,
+        "true_positive": 10219
+      }
+    },
+    "length": {
+      "delta_from_full_model": {
+        "accuracy": -0.008534638714483345,
+        "average_precision": -0.011704612482825616,
+        "f1": -0.015742613617046763,
+        "false_positive_rate": 0.0,
+        "precision": -0.0006007249989185004,
+        "recall": -0.020037977213671843,
+        "roc_auc": -0.010133266794085105
+      },
+      "metrics": {
+        "accuracy": 0.8178567627966372,
+        "average_precision": 0.7589061495049552,
+        "f1": 0.7317577733199598,
+        "false_negative": 8339,
+        "false_positive": 219,
+        "false_positive_rate": 0.008119230341452564,
+        "precision": 0.9815842583249244,
+        "recall": 0.5833000199880072,
+        "roc_auc": 0.7895305720582777,
+        "samples": 46985,
+        "true_negative": 26754,
+        "true_positive": 11673
+      }
+    },
+    "punycode": {
+      "delta_from_full_model": {
+        "accuracy": 0.0,
+        "average_precision": -1.1231379821619036e-05,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": -2.5408326723708186e-06
+      },
+      "metrics": {
+        "accuracy": 0.8263914015111206,
+        "average_precision": 0.7705995306079592,
+        "f1": 0.7475003869370066,
+        "false_negative": 7938,
+        "false_positive": 219,
+        "false_positive_rate": 0.008119230341452564,
+        "precision": 0.9821849833238429,
+        "recall": 0.603337997201679,
+        "roc_auc": 0.7996612980196904,
+        "samples": 46985,
+        "true_negative": 26754,
+        "true_positive": 12074
+      }
+    },
+    "shortener": {
+      "delta_from_full_model": {
+        "accuracy": -0.000595934872831716,
+        "average_precision": -0.0008070758163036817,
+        "f1": -0.0010865318699310178,
+        "false_positive_rate": 0.0,
+        "precision": -4.067023782572399e-05,
+        "recall": -0.001399160503697816,
+        "roc_auc": -0.0007052603050560213
+      },
+      "metrics": {
+        "accuracy": 0.8257954666382888,
+        "average_precision": 0.7698036861714771,
+        "f1": 0.7464138550670756,
+        "false_negative": 7966,
+        "false_positive": 219,
+        "false_positive_rate": 0.008119230341452564,
+        "precision": 0.9821443130860171,
+        "recall": 0.6019388366979812,
+        "roc_auc": 0.7989585785473068,
+        "samples": 46985,
+        "true_negative": 26754,
+        "true_positive": 12046
+      }
+    },
+    "urgency": {
+      "delta_from_full_model": {
+        "accuracy": -0.0014259870171331457,
+        "average_precision": -0.0021062586625341106,
+        "f1": -0.002729733346292229,
+        "false_positive_rate": -0.0002965928891854822,
+        "precision": 0.000534099395239851,
+        "recall": -0.0037477513491904757,
+        "roc_auc": -0.001806980357812793
+      },
+      "metrics": {
+        "accuracy": 0.8249654144939874,
+        "average_precision": 0.7685045033252467,
+        "f1": 0.7447706535907144,
+        "false_negative": 8013,
+        "false_positive": 211,
+        "false_positive_rate": 0.007822637452267082,
+        "precision": 0.9827190827190827,
+        "recall": 0.5995902458524885,
+        "roc_auc": 0.79785685849455,
+        "samples": 46985,
+        "true_negative": 26762,
+        "true_positive": 11999
+      }
+    }
+  },
+  "dataset": {
+    "citation": "Prasad & Chandra (2024), DOI: 10.1016/j.cose.2023.103545",
+    "labeled_urls": 234894,
+    "license": "CC BY 4.0",
+    "name": "PhiUSIIL Phishing URL (Website)",
+    "notes": "235795 source rows; 899 repeated canonical URLs collapsed; 1 conflicting canonical URL excluded; essential 8-feature model",
+    "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset"
+  },
+  "decision_threshold": 0.5,
+  "hand_tuned_baseline": {
+    "accuracy": 0.5747153346812812,
+    "average_precision": 0.7706027543723313,
+    "f1": 0.002993713202275222,
+    "false_negative": 19982,
+    "false_positive": 0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.0014991005396761943,
+    "roc_auc": 0.7996590063609111,
+    "samples": 46985,
+    "true_negative": 26973,
+    "true_positive": 30
+  },
+  "interpretation": "Ablation scores use the same held-out domains; each ablation was retrained without the named feature.",
+  "learned_logistic_regression": {
+    "accuracy": 0.8263914015111206,
+    "average_precision": 0.7706107619877808,
+    "f1": 0.7475003869370066,
+    "false_negative": 7938,
+    "false_positive": 219,
+    "false_positive_rate": 0.008119230341452564,
+    "precision": 0.9821849833238429,
+    "recall": 0.603337997201679,
+    "roc_auc": 0.7996638388523628,
+    "samples": 46985,
+    "true_negative": 26754,
+    "true_positive": 12074
+  },
+  "positive_class": "phishing",
+  "split": {
+    "held_out_domains": 34058,
+    "held_out_samples": 46985,
+    "strategy": "stratified grouped by registered domain",
+    "training_domains": 136430,
+    "training_samples": 187909
+  }
+}

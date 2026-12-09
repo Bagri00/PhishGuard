@@ -1,311 +1,295 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0b" />
-    <meta
-      name="description"
-      content="Check a URL for common phishing indicators with a clear, explainable risk assessment."
-    />
-    <title>PhishGuard — URL Threat Analysis</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="styles1.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#analyzer" aria-label="PhishGuard home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M16 3.5 27 8v7.2c0 7.1-4.5 11.7-11 13.3C9.5 26.9 5 22.3 5 15.2V8l11-4.5Z" stroke="currentColor" stroke-width="1.8" />
-              <path d="m11.5 15.7 3 3 6.3-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span class="brand-copy">phish<span>guard</span><small>THREAT INTELLIGENCE</small></span>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121317">
+  <meta name="description" content="Analyze URL structure locally and check Google Safe Browsing without opening the destination website.">
+  <title>PhishGuard — URL Inspector</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#analyzer" aria-label="PhishGuard home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.9 3 8.4 7 10 4-1.6 7-5.1 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="brand-copy">PhishGuard<small>URL structure inspector</small></span>
+      </a>
+
+      <span class="side-label">Sections</span>
+      <nav class="side-nav">
+        <a class="nav-link active" id="nav-analyzer" href="#analyzer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span>URL analyzer</span>
         </a>
+        <a class="nav-link" id="nav-history" href="#history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span>Scan history</span>
+          <span class="nav-count" id="history-count">0</span>
+        </a>
+        <a class="nav-link" id="nav-how" href="#how-it-works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span>How it works</span>
+        </a>
+        <a class="nav-link" id="nav-reference" href="#reference">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Security reference</span>
+        </a>
+      </nav>
 
-        <div class="side-label">WORKSPACE</div>
-        <nav class="side-nav" aria-label="Main navigation">
-          <a class="nav-link active" href="#analyzer" id="nav-analyzer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6" /></svg>
-            <span>URL analyzer</span><span class="nav-indicator"></span>
-          </a>
-          <a class="nav-link" href="#history" id="nav-history">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.2-5.7L3.5 8.5" /><path d="M3.5 4.5v4h4M12 7.5V12l3.2 2" /></svg>
-            <span>Scan history</span><span class="nav-count" id="history-count">0</span>
-          </a>
-          <a class="nav-link" href="#how-it-works" id="nav-how">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-1.1 1-1.8 1.2-1.8 2.8M12 17h.01" /></svg>
-            <span>How it works</span>
-          </a>
-          <a class="nav-link" href="#ai-assistant" id="nav-ai">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 7.5 16.6l1.2 3.4-3.4-1.2A10 10 0 1 1 12 2Z"/></svg>
-            <span>AI advisor</span>
-          </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-          <div class="privacy-card">
-            <span class="privacy-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" /></svg>
-            </span>
-            <strong>Private by design</strong>
-            <p>URLs are analyzed in your browser and never opened or sent to a server.</p>
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <div class="privacy-head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <strong>Local + live checks</strong>
           </div>
-          <div class="sidebar-version"><span class="status-dot"></span> Local analysis active <span>v1.0</span></div>
+          <p>Structural checks run locally. The submitted URL is sent through this server to Google Safe Browsing; the destination site is not opened.</p>
         </div>
-      </aside>
+        <div class="sidebar-version"><span>Local engine</span><span>v1.0</span></div>
+      </div>
+    </aside>
 
-      <main class="main-content">
-        <header class="topbar">
-          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="topbar-current-view">URL analyzer</strong></div>
-          
-          <nav class="mobile-nav" aria-label="Mobile navigation">
-            <a class="mobile-nav-link active" href="#analyzer">Analyzer</a>
-            <a class="mobile-nav-link" href="#history">History (<span id="mobile-history-count">0</span>)</a>
-            <a class="mobile-nav-link" href="#how-it-works">Guide</a>
-            <a class="mobile-nav-link" href="#ai-assistant">AI</a>
-          </nav>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>PhishGuard</span><span class="crumb-slash">/</span><strong id="topbar-current-view">URL analyzer</strong></div>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a class="mobile-nav-link active" href="#analyzer">Analyzer</a>
+          <a class="mobile-nav-link" href="#history">History <span id="mobile-history-count">0</span></a>
+          <a class="mobile-nav-link" href="#how-it-works">Method</a>
+          <a class="mobile-nav-link" href="#reference">Reference</a>
+        </nav>
+        <div class="topbar-right">
+          <span class="topbar-note">Local model + live threat lookup</span>
+        </div>
+      </header>
 
-          <div class="topbar-right"><span class="live-status"><span class="status-dot"></span> ENGINE READY</span><span class="topbar-divider"></span><span class="user-avatar" title="Local Sandbox User" aria-label="Local Sandbox User">PG</span></div>
-        </header>
+      <div class="content-wrap">
+        <section class="page-heading" id="analyzer">
+          <div>
+            <h1>Phishing URL analyzer</h1>
+            <p class="heading-description">Check URL structure locally and query Google Safe Browsing without visiting the destination site.</p>
+          </div>
+          <div class="scan-counter">
+            <div><strong id="total-scans">0</strong><small>Saved scans</small></div>
+          </div>
+        </section>
 
-        <div class="content-wrap">
-          <section class="page-heading" id="analyzer">
+        <section class="analyzer-card" aria-labelledby="analyzer-title">
+          <div class="card-topline">
             <div>
-              <div class="eyebrow">URL threat analysis</div>
-              <h1>Know before<br class="mobile-break" /> you <span>click.</span></h1>
-              <p class="heading-description">Analyze a link for phishing signals in seconds. Get a clear risk score and see exactly what raised the alarm.</p>
+              <h2 id="analyzer-title">Inspect a link</h2>
+              <p>Run the 8 local structural checks and a live reputation lookup</p>
             </div>
-            <div class="scan-counter">
-              <span class="counter-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10M12 7v10" /></svg>
-              </span>
-              <span><strong id="total-scans">0</strong><small>RECENT SCANS</small></span>
-            </div>
-          </section>
+            <span class="local-badge">Local + live</span>
+          </div>
 
-          <section class="analyzer-card" aria-labelledby="scan-title">
-            <div class="card-topline">
-              <div class="card-title-group"><span class="step-number">01</span><div><h2 id="scan-title">Inspect a URL</h2><p>Paste or type a web link below to run an instant heuristic security scan.</p></div></div>
-              <span class="local-badge"><span></span> CLIENT-SIDE PRIVACY</span>
-            </div>
-            <form id="scan-form" novalidate>
-              <label for="url-input" class="input-label">URL TO CHECK</label>
-              <div class="input-row">
-                <span class="input-prefix" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3A4.5 4.5 0 0 0 11 19.9l1.7-1.7" /></svg>
-                </span>
-                <input id="url-input" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="e.g. https://accounts.google.com or example.com/login" aria-describedby="input-hint form-error" />
-                <div class="input-controls">
-                  <button type="button" class="input-action-btn" id="clear-input-btn" title="Clear text" aria-label="Clear input text" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
-                  </button>
-                  <button type="button" class="input-action-btn" id="paste-btn" title="Paste from clipboard" aria-label="Paste from clipboard">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-                    <span>Paste</span>
-                  </button>
-                </div>
-                <button class="scan-button" id="submit-btn" type="submit">
-                  <span id="button-label">Analyze URL</span>
-                  <svg id="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          <form id="scan-form" novalidate>
+            <label class="input-label" for="url-input">Web address</label>
+            <div class="input-row">
+              <span class="input-prefix"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+              <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off" spellcheck="false" aria-describedby="form-error">
+              <div class="input-controls">
+                <button type="button" class="input-action-btn" id="paste-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                  Paste
+                </button>
+                <button type="button" class="input-action-btn" id="clear-input-btn" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  Clear
                 </button>
               </div>
-              <div class="input-meta">
-                <span id="input-hint">We inspect URL anatomy only — the destination is never visited or queried.</span>
-                <span class="keyboard-hint">Press <kbd>Enter ↵</kbd> to analyze</span>
-              </div>
-              <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
-            </form>
-            <div class="try-examples">
-              <span>TEST SCENARIOS</span>
-              <button type="button" data-example="https://accounts.google.com/signin">Legitimate login</button>
-              <i></i>
-              <button type="button" data-example="http://paypal-security-check.example-login.com/verify">Brand impersonation</button>
-              <i></i>
-              <button type="button" data-example="http://192.168.1.100:8080/account-update">IP address host</button>
-              <i></i>
-              <button type="button" data-example="https://bit.ly/secure-login-3982">Shortened link</button>
+              <button type="submit" class="scan-button" id="submit-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <span id="button-label">Analyze URL</span>
+              </button>
             </div>
-          </section>
+            <div class="input-meta">
+              <p class="form-error" id="form-error" role="alert"></p>
+              <div class="model-controls">
+                <label for="scoring-model">Scoring model</label>
+                <select id="scoring-model" aria-label="Scoring model">
+                  <option value="learned">Trained logistic regression</option>
+                  <option value="hand-tuned">Hand-tuned baseline</option>
+                </select>
+                <span class="keyboard-hint">Press <kbd>Enter</kbd></span>
+              </div>
+            </div>
+          </form>
 
-          <section class="results-section" id="results" aria-live="polite" aria-label="URL analysis results" hidden>
-            <div class="results-heading">
+          <div class="try-examples" aria-label="Example URLs">
+            <span>Examples</span>
+            <button type="button" data-example="https://accounts.google.com/signin">Official Google sign-in</button>
+            <button type="button" data-example="http://paypal-security-check.example-login.com/verify">Impersonated PayPal link</button>
+            <button type="button" data-example="http://192.168.1.100:8080/account-update">Raw IP link</button>
+            <button type="button" data-example="https://bit.ly/secure-login-3982">Shortened link</button>
+          </div>
+
+          <aside class="essential-checklist" aria-labelledby="essential-checklist-title">
+            <div class="essential-checklist-header">
               <div>
-                <div class="eyebrow">Threat report</div>
-                <h2>Assessment <span class="result-time" id="result-time"></span></h2>
+                <span class="card-overline">Essential checks</span>
+                <h3 id="essential-checklist-title">8-point indicator checklist</h3>
               </div>
-              <div class="results-actions">
-                <button class="text-button" id="copy-report-btn" type="button" title="Copy full report to clipboard">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span>Copy Report</span>
-                </button>
-                <button class="text-button" id="clear-result" type="button" title="Dismiss result">
-                  <span>Dismiss</span>
-                  <span aria-hidden="true">×</span>
-                </button>
-              </div>
+              <span class="signals-total" id="checklist-status">Run a scan</span>
             </div>
-            <div class="result-grid">
-              <article class="result-card verdict-card" id="verdict-card">
-                <div class="result-card-header">
-                  <span class="card-overline">RISK VERDICT</span>
-                  <span class="verdict-icon" id="verdict-icon" aria-hidden="true"></span>
-                </div>
-                <div class="verdict-content">
-                  <div class="score-ring" id="score-ring" aria-label="Risk score gauge">
-                    <div>
-                      <strong id="risk-score">0</strong>
-                      <small>RISK / 100</small>
-                    </div>
+            <div class="essential-checklist-list" id="essential-checklist-list">
+              <div class="essential-checklist-item"><span>01</span><strong>HTTPS</strong></div>
+              <div class="essential-checklist-item"><span>02</span><strong>Punycode</strong></div>
+              <div class="essential-checklist-item"><span>03</span><strong>Brand impersonation</strong></div>
+              <div class="essential-checklist-item"><span>04</span><strong>URL shortener</strong></div>
+              <div class="essential-checklist-item"><span>05</span><strong>Urgency keywords</strong></div>
+              <div class="essential-checklist-item"><span>06</span><strong>URL length</strong></div>
+              <div class="essential-checklist-item"><span>07</span><strong>Percent encoding</strong></div>
+              <div class="essential-checklist-item"><span>08</span><strong>Domain hyphens</strong></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="results-section" id="results" hidden aria-labelledby="results-title">
+          <div class="results-heading">
+            <div>
+              <h2 id="results-title">Scan result <span class="result-time" id="result-time"></span></h2>
+            </div>
+            <div class="results-actions">
+              <button type="button" class="text-button" id="copy-report-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy report
+              </button>
+              <button type="button" class="text-button" id="clear-result">Close</button>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <article class="result-card verdict-card" id="verdict-card" data-risk="low">
+              <div class="result-card-header">
+                <span class="card-overline">Risk verdict</span>
+                <span class="verdict-icon" id="verdict-icon" aria-hidden="true"></span>
+              </div>
+              <div class="verdict-content">
+                <div class="score-ring" id="score-ring"><div><strong id="risk-score">0</strong><small>/ 100</small></div></div>
+                <div class="verdict-copy">
+                  <h3 id="verdict-title">Low risk indicators</h3>
+                  <p id="verdict-description"></p>
+                  <div class="verdict-badges">
+                    <span class="score-mode" id="score-mode">Hand-tuned baseline</span>
+                    <span class="confidence-chip" id="signal-count">0 indicators</span>
                   </div>
-                  <div class="verdict-copy">
-                    <h3 id="verdict-title">Analyzing...</h3>
-                    <p id="verdict-description"></p>
-                    <span class="confidence-chip" id="signal-count"></span>
-                  </div>
-                </div>
-                
-                <div class="verdict-advice" id="verdict-advice">
-                  <strong class="advice-heading">Recommended Action</strong>
-                  <p class="advice-text" id="advice-text"></p>
-                  <button type="button" class="ai-explain-btn" id="ai-explain-result-btn">
-                    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 7.5 16.6l1.2 3.4-3.4-1.2A10 10 0 1 1 12 2Z"/></svg>
-                    <span>Explain this result</span>
-                  </button>
-                </div>
-
-                <div class="assessed-url">
-                  <div class="assessed-url-header">
-                    <span>ANALYZED URL</span>
-                    <button type="button" class="mini-copy-btn" id="copy-url-btn" title="Copy URL">Copy URL</button>
-                  </div>
-                  <p id="assessed-url"></p>
-                </div>
-              </article>
-
-              <article class="result-card signals-card">
-                <div class="result-card-header">
-                  <span class="card-overline">SIGNAL BREAKDOWN</span>
-                  <span class="signals-total" id="signals-total"></span>
-                </div>
-                <p class="signals-instruction">Click on any flagged indicator below to understand why it matters.</p>
-                <div class="signal-list" id="signal-list"></div>
-                <p class="signals-note">Signals are heuristic indicators based on URL anatomy, not a guarantee of safety or maliciousness.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="history-section" id="history">
-            <div class="section-heading">
-              <div>
-                <div class="eyebrow">Local audit log</div>
-                <h2>Recent scans</h2>
-              </div>
-              <div class="history-actions">
-                <button type="button" class="text-button" id="export-history-btn" title="Export scan history as JSON">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>Export</span>
-                </button>
-                <button type="button" class="text-button text-button-danger" id="clear-history">
-                  <span>Clear history</span>
-                </button>
-              </div>
-            </div>
-            <div class="history-card">
-              <div class="history-table-head">
-                <span>URL / HOST</span>
-                <span>ASSESSMENT</span>
-                <span>RISK SCORE</span>
-                <span>TIME</span>
-                <span class="table-actions-head">ACTION</span>
-              </div>
-              <div id="history-list"></div>
-              <div class="empty-history" id="empty-history">
-                <span class="empty-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8" /></svg>
-                </span>
-                <span>No scans recorded yet</span>
-                <small>Checked URLs will be saved locally in this browser for quick review.</small>
-              </div>
-            </div>
-          </section>
-
-          <section class="how-section" id="how-it-works">
-            <div class="how-heading">
-              <div class="eyebrow">Method</div>
-              <h2>How the analysis works.</h2>
-              <p>PhishGuard inspects syntactical URL indicators directly in your browser. It never connects to the target server or exposes your browsing history to third-party endpoints.</p>
-            </div>
-            <div class="method-steps">
-              <div>
-                <span>01</span>
-                <strong>Safe Parsing</strong>
-                <p>Anatomically splits the URL into protocol, host, port, path, and credentials without making network requests.</p>
-              </div>
-              <div>
-                <span>02</span>
-                <strong>Heuristic Checks</strong>
-                <p>Scans against 12+ common phishing patterns including homoglyphs, brand baiting, IP hosts, and misleading authorities.</p>
-              </div>
-              <div>
-                <span>03</span>
-                <strong>Actionable Guidance</strong>
-                <p>Aggregates findings into an explainable 0–100 risk score with clear next steps before you click.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="ai-assistant-section" id="ai-assistant">
-            <div class="section-heading">
-              <div>
-                <div class="eyebrow">Advisory</div>
-                <h2>AI security advisor</h2>
-              </div>
-            </div>
-            <div class="ai-assistant-card">
-              <div class="ai-chat-header">
-                <div class="ai-avatar" aria-hidden="true">AI</div>
-                <div>
-                  <strong>PhishGuard advisor</strong>
-                  <p>Ask questions about any URL threat, request explanations, or get incident response advice.</p>
-                </div>
-                <div class="ai-status"><span class="status-dot"></span> Online</div>
-              </div>
-              
-              <div class="ai-chat-messages" id="ai-chat-messages">
-                <div class="ai-msg assistant">
-                  <div class="msg-bubble">
-                    Hello! I'm your PhishGuard AI Security Advisor. You can ask me things like <em>"Why is punycode dangerous?"</em>, <em>"What should I do if I clicked a phishing link?"</em>, or click the button below to have me explain your latest scan!
-                  </div>
+                  <p class="score-method-note" id="score-method-note"></p>
+                  <p class="live-check-status" id="live-check-status" role="status" aria-live="polite"></p>
                 </div>
               </div>
-
-              <div class="ai-quick-prompts">
-                <button type="button" class="ai-prompt-btn" data-prompt="Explain my latest scan score">Explain my latest scan</button>
-                <button type="button" class="ai-prompt-btn" data-prompt="What is a homograph attack?">What is a homograph attack?</button>
-                <button type="button" class="ai-prompt-btn" data-prompt="What to do if I entered my password on a phishing site">Credential compromise checklist</button>
+              <div class="verdict-advice">
+                <span class="advice-heading">Recommended action</span>
+                <p class="advice-text" id="advice-text"></p>
               </div>
+              <section class="url-anatomy" aria-labelledby="url-anatomy-title">
+                <div class="url-anatomy-header">
+                  <span class="anatomy-overline" id="url-anatomy-title">URL anatomy</span>
+                  <span class="anatomy-hint">Left to right</span>
+                </div>
+                <div class="anatomy-track" id="url-anatomy" role="group" aria-label="URL split into parts"></div>
+                <div class="anatomy-legend" aria-label="URL part colours">
+                  <span><i class="scheme"></i>Scheme</span>
+                  <span><i class="subdomains"></i>Subdomains</span>
+                  <span><i class="registered-domain"></i>Registered domain</span>
+                  <span><i class="path"></i>Path</span>
+                  <span><i class="query"></i>Query</span>
+                </div>
+                <p class="url-anatomy-explanation" id="url-anatomy-explanation"></p>
+                <small class="anatomy-footnote">Domain boundary estimated from common public suffix patterns</small>
+              </section>
+              <div class="assessed-url">
+                <div class="assessed-url-header"><span>Assessed URL</span><button type="button" class="mini-copy-btn" id="copy-url-btn">Copy</button></div>
+                <p id="assessed-url"></p>
+              </div>
+            </article>
 
-              <form class="ai-chat-form" id="ai-chat-form">
-                <input type="text" id="ai-chat-input" placeholder="Ask AI about phishing, threats, or security tips..." autocomplete="off" />
-                <button type="submit" class="ai-send-btn" aria-label="Send message">
-                  <svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-                </button>
-              </form>
+            <article class="result-card">
+              <div class="result-card-header">
+                <span class="card-overline">Indicator breakdown</span>
+                <span class="signals-total" id="signals-total">0 flagged</span>
+              </div>
+              <p class="signals-instruction">Priority shows how much risk an indicator contributes in the selected model</p>
+              <div class="signal-list" id="signal-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="history-section" id="history" aria-labelledby="history-title">
+          <div class="section-heading">
+            <div><h2 id="history-title">Recent scans</h2><p class="section-subtitle">Stored locally in this browser</p></div>
+            <div class="history-actions">
+              <button type="button" class="text-button" id="export-history-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+                Export JSON
+              </button>
+              <button type="button" class="text-button text-button-danger" id="clear-history">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7"/></svg>
+                Clear
+              </button>
             </div>
-          </section>
-          <footer>
-            <span>PHISHGUARD <span class="footer-dot">·</span> CLIENT-SIDE SECURITY</span>
-            <span>Always verify unfamiliar links through trusted channels.</span>
-          </footer>
-        </div>
-      </main>
-    </div>
+          </div>
+          <div class="history-card">
+            <div class="history-table-head"><span>Host</span><span>Assessment</span><span>Score</span><span>Time</span><span class="table-actions-head">Actions</span></div>
+            <div id="history-list"></div>
+            <div class="empty-history" id="empty-history">
+              <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+              <span>No scans yet</span>
+              <small>Analyzed links appear here</small>
+            </div>
+          </div>
+        </section>
 
-    <!-- Notification Toast -->
-    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="app.js"></script>
-  </body>
+        <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+          <div class="how-heading">
+            <h2 id="how-title">How it works</h2>
+            <p>PhishGuard scores URL structure locally and sends the submitted URL to Google Safe Browsing for a reputation lookup. It never opens the destination, resolves its DNS, or follows redirects.</p>
+          </div>
+          <ol class="method-steps">
+            <li><span class="step-tag">01</span><div><strong>Parse URL components</strong><p>Separate scheme, host, registered domain, path, and query</p></div></li>
+            <li><span class="step-tag">02</span><div><strong>Evaluate structural rules</strong><p>Check HTTPS, punycode, brand spoofing, shorteners, urgency, length, encoding, and hyphens</p></div></li>
+            <li><span class="step-tag">03</span><div><strong>Compute risk score</strong><p>Aggregate triggered indicators via hand-tuned weights or a local logistic-regression model</p></div></li>
+            <li><span class="step-tag">04</span><div><strong>Check live reputation</strong><p>Query Google Safe Browsing through the local server; known threat matches raise the verdict</p></div></li>
+          </ol>
+        </section>
+
+        <section class="reference-section" id="reference" aria-labelledby="reference-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="reference-title">Security reference</h2>
+              <p class="section-subtitle">Interpret scan findings and respond to suspicious links</p>
+            </div>
+          </div>
+          <div class="reference-card">
+            <div class="reference-summary" id="reference-latest-summary">
+              <span class="reference-label">Latest scan context</span>
+              <p id="reference-summary-text">Run a URL check above to summarize its score and flagged indicators here.</p>
+            </div>
+            <div class="reference-tabs" role="tablist" aria-label="Security reference topics">
+              <button type="button" class="ref-tab active" role="tab" aria-selected="true" data-ref-topic="domain">Domain reading</button>
+              <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-topic="punycode">Punycode (xn--)</button>
+              <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-topic="https">HTTPS limits</button>
+              <button type="button" class="ref-tab" role="tab" aria-selected="false" data-ref-topic="compromise">Password entered</button>
+            </div>
+            <div class="reference-panel" id="reference-panel" role="tabpanel">
+              <strong>Read the registered domain right-to-left before the first slash</strong>
+              <p>In a host like <code>paypal.com.account-verify.example</code>, the registered domain is <code>account-verify.example</code>. Everything before it is a subdomain controlled by that site's owner.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <span>PhishGuard</span>
+          <span>Local URL inspection · Verify unfamiliar links through trusted channels</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
 </html>

@@ -1,0 +1,56 @@
+{
+  "algorithm": "logistic_regression",
+  "decision_threshold": 0.5,
+  "feature_ids": [
+    "https",
+    "punycode",
+    "brand",
+    "shortener",
+    "urgency",
+    "length",
+    "encoding",
+    "hyphens"
+  ],
+  "intercept": -1.3820304855804346,
+  "positive_class": "phishing",
+  "risk_priorities": {
+    "brand": "moderate",
+    "encoding": "high",
+    "https": "critical",
+    "hyphens": "high",
+    "length": "critical",
+    "punycode": "low",
+    "shortener": "high",
+    "urgency": "high"
+  },
+  "schema_version": 1,
+  "status": "trained",
+  "training": {
+    "dataset": {
+      "citation": "Prasad & Chandra (2024), DOI: 10.1016/j.cose.2023.103545",
+      "labeled_urls": 234894,
+      "license": "CC BY 4.0",
+      "name": "PhiUSIIL Phishing URL (Website)",
+      "notes": "235795 source rows; 899 repeated canonical URLs collapsed; 1 conflicting canonical URL excluded; essential 8-feature model",
+      "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset"
+    },
+    "held_out_domains": 34058,
+    "held_out_samples": 46985,
+    "random_state": 42,
+    "samples": 234894,
+    "split_strategy": "stratified grouped by registered domain",
+    "trained_at_utc": "2026-12-01T12:51:24.681033+00:00",
+    "training_domains": 136430,
+    "training_samples": 187909
+  },
+  "weights": {
+    "brand": 2.8225987627953675,
+    "encoding": 4.114927547996041,
+    "https": 9.678038927494214,
+    "hyphens": 3.6140082808077882,
+    "length": 7.365469904310657,
+    "punycode": 0.4376851026553356,
+    "shortener": 6.290485189726041,
+    "urgency": 3.151927980821479
+  }
+}
